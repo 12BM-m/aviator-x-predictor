@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: aviator-x-predictor
+    runtime: python
+    plan: free
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('source_bundle.zip').extractall('.')" && pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: AXP_ADMIN_USER
+        value: BrightAdmin
+      - key: AXP_SECRET_KEY
+        generateValue: true
+      - key: AXP_ADMIN_PASSWORD
+        sync: false
